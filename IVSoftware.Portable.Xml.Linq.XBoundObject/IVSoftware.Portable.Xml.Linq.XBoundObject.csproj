@@ -25,6 +25,7 @@
 		<BaseVersion>2.1.0</BaseVersion>
 		<VersionPrefix>$(BaseVersion)</VersionPrefix>
 		<VersionSuffix>rc</VersionSuffix>
+		<PackageIcon>ivs-nuget-logo.4.png</PackageIcon>
 
 		<PackageReleaseNotes>
 			2.1.x
@@ -67,5 +68,12 @@
 		<PackageReference Include="IVSoftware.Portable.Threading" Version="*" />
 		<PackageReference Include="IVSoftware.Portable.WatchdogTimer" Version="1.3.0" />
 		<PackageReference Include="IVSoftware.Portable.Common" Version="*" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\IVSoftware.Portable.Xml.Linq.XBoundObject\img\ivs-nuget-logo.4.png">
+			<Pack>True</Pack>
+			<PackagePath>\</PackagePath>
+		</None>
 	</ItemGroup>
 </Project>
