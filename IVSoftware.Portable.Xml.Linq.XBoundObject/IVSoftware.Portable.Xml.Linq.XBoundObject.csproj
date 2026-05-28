@@ -24,8 +24,8 @@
 		<PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
 		<BaseVersion>2.1.0</BaseVersion>
 		<VersionPrefix>$(BaseVersion)</VersionPrefix>
-		<VersionSuffix>rc</VersionSuffix>
-		<PackageIcon>ivs-nuget-logo.4.png</PackageIcon>
+		<VersionSuffix></VersionSuffix>
+		<PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
 
 		<PackageReleaseNotes>
 			2.1.x
@@ -70,7 +70,7 @@
 		<PackageReference Include="IVSoftware.Portable.Common" Version="*" />
 	</ItemGroup>
 	<ItemGroup>
-		<None Include="..\IVSoftware.Portable.Xml.Linq.XBoundObject\img\ivs-nuget-logo.4.png">
+		<None Include="..\IVSoftware.Portable.Xml.Linq.XBoundObject\img\ivs-nuget-logo.8.png">
 			<Pack>True</Pack>
 			<PackagePath>\</PackagePath>
 		</None>
