@@ -1,4 +1,4 @@
-﻿
+
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.5.11716.220
@@ -9,12 +9,18 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XBoundObject.MSTest", "MSTe
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XBoundObject.2.0.Witness.MSTest", "XBoundObject.2.0.Witness.MSTest\XBoundObject.2.0.Witness.MSTest.csproj", "{BA336CF2-4D29-9B2F-0422-EE273255F1A9}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "XBoundObject.Nemesis.Tests", "XBoundObject.Nemesis.Tests\XBoundObject.Nemesis.Tests.csproj", "{47C4DA9D-1783-47BF-B0DF-603F45122C8B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{47C4DA9D-1783-47BF-B0DF-603F45122C8B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{47C4DA9D-1783-47BF-B0DF-603F45122C8B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{47C4DA9D-1783-47BF-B0DF-603F45122C8B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{47C4DA9D-1783-47BF-B0DF-603F45122C8B}.Release|Any CPU.Build.0 = Release|Any CPU
 		{D58DDEF0-6C9B-4CE1-B548-FED89BDFDF7A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{D58DDEF0-6C9B-4CE1-B548-FED89BDFDF7A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D58DDEF0-6C9B-4CE1-B548-FED89BDFDF7A}.Release|Any CPU.ActiveCfg = Release|Any CPU

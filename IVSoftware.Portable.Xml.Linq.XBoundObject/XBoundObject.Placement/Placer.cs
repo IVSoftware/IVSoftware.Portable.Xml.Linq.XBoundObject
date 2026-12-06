@@ -1,4 +1,5 @@
 ﻿
+using IVSoftware.Portable.Common.Exceptions;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -225,11 +226,16 @@ namespace IVSoftware.Portable.Xml.Linq.XBoundObject.Placement
                         break;
                     case PlacerMode.FindOrThrow:
                         PlacerResult = PlacerResult.Throw;
-                        throw new KeyNotFoundException("Missing paths identified.");
+                        this.ThrowHard<KeyNotFoundException>("Missing paths identified.");
+                        return;
                     default:
                     case PlacerMode.FindOrAssert:
                         PlacerResult = PlacerResult.Assert;
-                        Debug.Fail("Missing paths identified.");
+                        this.ThrowSoft<KeyNotFoundException>("Missing paths identified.");
+                        if (Debugger.IsAttached)
+                        {
+                            Debug.Fail("Missing paths identified."); // Internal debug only
+                        }
                         return;
                 }
                 // The second loop appends XElements to the path until it's complete

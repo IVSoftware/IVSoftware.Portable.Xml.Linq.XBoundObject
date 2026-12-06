@@ -27,8 +27,22 @@ namespace IVSoftware.Portable.Xml.Linq
     [DebuggerDisplay("{Count}")]
     public class DualKeyLookup : INotifyCollectionChanged
     {
+        /// <summary>
+        /// Qualifies a mapping before either indexer changes lookup state or raises notifications.
+        /// </summary>
+        /// <remarks>
+        /// Ignored enum types retain their XML identities without claiming lookup entries.
+        /// Removal bypasses admission. Overrides can add policy while retaining the base rule.
+        /// </remarks>
+        protected virtual bool CanAddMapping(Enum id, XElement element)
+            => !id.GetType().IsDefined(typeof(DualKeyLookupIgnoreAttribute), false);
+
         private readonly Dictionary<Enum, XElement> _id2x = new Dictionary<Enum, XElement>();
-        public XElement this[Enum key, bool @throw = false]
+
+        /// <summary>
+        /// Looks up an element by enum identity and qualifies non-null mapping writes before mutation.
+        /// </summary>
+        public virtual XElement this[Enum key, bool @throw = false]
         {
             get =>
                 @throw
@@ -38,6 +52,8 @@ namespace IVSoftware.Portable.Xml.Linq
                 : null;
             set
             {
+                if (value is not null && !CanAddMapping(key, value)) return;
+
                 if (value is null)
                 {
                     if (_id2x.TryGetValue(key, out var xel))
@@ -97,7 +113,10 @@ namespace IVSoftware.Portable.Xml.Linq
         public event NotifyCollectionChangedEventHandler CollectionChanged; 
         public event EventHandler<BeforeModifyMappingCancelEventArgs> BeforeModifyMapping;
 
-        public Enum this[XElement key, bool @throw = false]
+        /// <summary>
+        /// Looks up an enum identity by element and qualifies non-null mapping writes before mutation.
+        /// </summary>
+        public virtual Enum this[XElement key, bool @throw = false]
         {
             get =>
                 @throw
@@ -107,6 +126,8 @@ namespace IVSoftware.Portable.Xml.Linq
                 : null;
             set
             {
+                if (value is not null && !CanAddMapping(value, key)) return;
+
                 if (value is null)
                 {
                     if (_x2id.TryGetValue(key, out var id))

@@ -1,0 +1,60 @@
+{
+  "Date": "2026-12-06",
+  "Machine": "ASTRALIS",
+  "Branch": "260528.A-begin-epoch-2.1.0-stable",
+  "BaseCommit": "9b08bc4",
+  "BranchSelection": "Newest locally cached branch tip; no fetch performed.",
+  "Version": "2.1.2-beta",
+  "SolutionBuild": "Passed, Debug, unsigned, warnings visible, package generation disabled.",
+  "Restore": "Offline after replacing floating package references and aligning Threading on 2.0.0.",
+  "PackageVerification": "51 installed identities checked; canonical nuget.org provenance for IVSoftware packages, archive/content hashes checked. Newtonsoft.Json 13.0.1 and System.Reflection.Metadata 1.6.0 record the Microsoft SDK feed.",
+  "RuntimeDependencies": {
+    "IVSoftware.Portable.Common": "1.1.2",
+    "IVSoftware.Portable.Disposable": "2.0.0",
+    "IVSoftware.Portable.Threading": "2.0.0",
+    "IVSoftware.Portable.WatchdogTimer": "1.3.0"
+  },
+  "TestDependencies": {
+    "IVSoftware.WinOS.MSTest.Extensions": "2.0.0-rc",
+    "HandwrittenMSTest": "3.6.4",
+    "HistoricalWitnessMSTest": "4.0.2",
+    "NemesisMSTest": "3.6.4"
+  },
+  "Results": [
+    {
+      "Suite": "Complete handwritten",
+      "Passed": 38,
+      "Failed": 0,
+      "Skipped": 0,
+      "Execution": "Direct executable, scoped desktop clipboard access",
+      "Scope": "Debug source project reference; original handwritten test code and snapshots unchanged."
+    },
+    {
+      "Suite": "Nemesis",
+      "Passed": 6,
+      "Failed": 0,
+      "Skipped": 0,
+      "Execution": "Direct executable, sandboxed",
+      "Coverage": "Ignored writes in both directions; rejection before mutation/events; virtual dispatch and removal; repeated XML identities; ObjectBound upgrade; observable ThrowSoft and handled/unhandled ThrowHard Placer outcomes."
+    },
+    {
+      "Suite": "Historical 2.0 witness",
+      "Passed": 2,
+      "Failed": 0,
+      "Skipped": 0,
+      "Execution": "Direct executable, scoped desktop clipboard access",
+      "Scope": "Existing tests of published XBoundObject 2.0.3; not counted as verification of revised source."
+    }
+  ],
+  "HandwrittenSourceAndSnapshots": "Unchanged; only dependency declarations in existing test projects were updated.",
+  "Clipboard": "Existing helpers ran under a scoped access approval; clipboard limits/settings were not changed and remain human-controlled.",
+  "NuGetPackagesCreated": false,
+  "RemoteWrites": false,
+  "GitChanges": "Only the explicitly requested local tracking branch checkout; no staging, commit, fetch, push, or publication.",
+  "PlacerDiagnosticChanges": [
+    "FindOrAssert publishes ThrowSoft<KeyNotFoundException> and retains PlacerResult.Assert.",
+    "FindOrThrow publishes ThrowHard<KeyNotFoundException>; a handled signal returns PlacerResult.Throw without XML mutation.",
+    "Debug.Fail(\"Missing paths identified.\"); // Internal debug only is retained behind Debugger.IsAttached."
+  ],
+  "ValidationRecovery": "The initial Debug.Fail process abort was corrected in the main package through the approved Common diagnostic pattern. Final full handwritten and Nemesis runs passed without editing handwritten tests or suppressing diagnostics."
+}
