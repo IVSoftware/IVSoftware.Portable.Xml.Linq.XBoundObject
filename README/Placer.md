@@ -45,10 +45,10 @@ ___
   Create missing nodes as needed.
 
 - `FindOrThrow`
-  Treat missing path segments as an exception case.
+  Report missing path segments through Common ThrowHard. Unhandled diagnostics throw KeyNotFoundException; a handler can settle the operation with PlacerResult.Throw and no XML mutation.
 
 - `FindOrAssert`
-  Treat missing path segments as a debug assertion case.
+  Report missing path segments through Common ThrowSoft and return PlacerResult.Assert. The diagnostic is observable through Throw.BeginThrowOrAdvise in Debug and Release builds; it does not throw by default. The internal Debug.Fail is retained only when a debugger is attached.
 
 For most day-to-day work, `FindOrCreate` is the default and the most natural place to start.
 

@@ -178,6 +178,8 @@ namespace IVSoftware.Portable.Xml.Linq.XBoundObject
             var x2id2x = new DualKeyLookup();
             xroot.SetBoundAttributeValue(type, name: "type", text: $"[{type.Name}]");
             xroot.SetBoundAttributeValue(x2id2x);
+            // ObjectBound subscribers may upgrade the lookup tag before declaration admission.
+            x2id2x = xroot.To<DualKeyLookup>();
 
             foreach ((Enum value, XElement xel) in localDescendants(type, xroot))
             {

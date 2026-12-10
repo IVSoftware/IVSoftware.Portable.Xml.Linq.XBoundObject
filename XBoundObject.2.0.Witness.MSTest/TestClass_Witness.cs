@@ -2441,9 +2441,9 @@ namespace XBoundObject._2._0.Witness.MSTest
     <properties>
       <property name=""DefaultNewXElementName"" type=""[external]"" canRead=""true"" canWrite=""true"" />
       <property name=""DefaultPathAttributeName"" type=""[external]"" canRead=""true"" canWrite=""true"" />
-      <property name=""Placed"" type=""[external]"" canRead=""true"" canWrite=""true"" />
-      <property name=""PlacerResult"" type=""IVSoftware.Portable.Xml.Linq.XBoundObject.Placement.PlacerResult"" canRead=""true"" canWrite=""true"" />
-      <property name=""XResult"" type=""[external]"" canRead=""true"" canWrite=""true"" />
+      <property name=""Placed"" type=""[external]"" canRead=""true"" canWrite=""false"" />
+      <property name=""PlacerResult"" type=""IVSoftware.Portable.Xml.Linq.XBoundObject.Placement.PlacerResult"" canRead=""true"" canWrite=""false"" />
+      <property name=""XResult"" type=""[external]"" canRead=""true"" canWrite=""false"" />
     </properties>
     <events />
     <fields />
@@ -3046,7 +3046,7 @@ namespace XBoundObject._2._0.Witness.MSTest
       <property name=""_depth"" type=""[external]"" canRead=""true"" canWrite=""true"" />
       <property name=""IsVisible"" type=""[external]"" canRead=""true"" canWrite=""true"" />
       <property name=""Parent"" type=""[external]"" canRead=""true"" canWrite=""true"" />
-      <property name=""PlusMinus"" type=""IVSoftware.Portable.Xml.Linq.XBoundObject.Placement.PlusMinus"" canRead=""true"" canWrite=""true"" />
+      <property name=""PlusMinus"" type=""IVSoftware.Portable.Xml.Linq.XBoundObject.Placement.PlusMinus"" canRead=""true"" canWrite=""false"" />
       <property name=""PlusMinusGlyph"" type=""[external]"" canRead=""true"" canWrite=""false"" />
       <property name=""PlusMinusToggleCommand"" type=""[external]"" canRead=""true"" canWrite=""false"" />
       <property name=""Space"" type=""[external]"" canRead=""true"" canWrite=""false"" />
@@ -3088,7 +3088,8 @@ namespace XBoundObject._2._0.Witness.MSTest
     </methods>
     <nestedTypes />
   </type>
-</assembly>";
+</assembly>"
+            ;
 
             Assert.AreEqual(
                 expected.NormalizeResult(),
@@ -3097,6 +3098,7 @@ namespace XBoundObject._2._0.Witness.MSTest
             );
 #endif
         }
+
         [TestMethod]
         public void Test_XBoundObject_Dependencies_Witness()
         {
@@ -3116,6 +3118,7 @@ namespace XBoundObject._2._0.Witness.MSTest
             actual = contractOrig;
             actual.ToClipboardExpected();
             { }
+
             expected = @" 
 <assembly name=""IVSoftware.Portable.Xml.Linq.XBoundObject"" version=""2.0.3.0"">
   <type name=""IVSoftware.Portable.Xml.Linq.BeforeModifyMappingCancelEventArgs"">
@@ -5532,9 +5535,9 @@ namespace XBoundObject._2._0.Witness.MSTest
     <properties>
       <property name=""DefaultNewXElementName"" type=""[external]"" canRead=""true"" canWrite=""true"" />
       <property name=""DefaultPathAttributeName"" type=""[external]"" canRead=""true"" canWrite=""true"" />
-      <property name=""Placed"" type=""[external]"" canRead=""true"" canWrite=""true"" />
-      <property name=""PlacerResult"" type=""IVSoftware.Portable.Xml.Linq.XBoundObject.Placement.PlacerResult"" canRead=""true"" canWrite=""true"" />
-      <property name=""XResult"" type=""[external]"" canRead=""true"" canWrite=""true"" />
+      <property name=""Placed"" type=""[external]"" canRead=""true"" canWrite=""false"" />
+      <property name=""PlacerResult"" type=""IVSoftware.Portable.Xml.Linq.XBoundObject.Placement.PlacerResult"" canRead=""true"" canWrite=""false"" />
+      <property name=""XResult"" type=""[external]"" canRead=""true"" canWrite=""false"" />
     </properties>
     <events />
     <fields />
@@ -6137,7 +6140,7 @@ namespace XBoundObject._2._0.Witness.MSTest
       <property name=""_depth"" type=""[external]"" canRead=""true"" canWrite=""true"" />
       <property name=""IsVisible"" type=""[external]"" canRead=""true"" canWrite=""true"" />
       <property name=""Parent"" type=""[external]"" canRead=""true"" canWrite=""true"" />
-      <property name=""PlusMinus"" type=""IVSoftware.Portable.Xml.Linq.XBoundObject.Placement.PlusMinus"" canRead=""true"" canWrite=""true"" />
+      <property name=""PlusMinus"" type=""IVSoftware.Portable.Xml.Linq.XBoundObject.Placement.PlusMinus"" canRead=""true"" canWrite=""false"" />
       <property name=""PlusMinusGlyph"" type=""[external]"" canRead=""true"" canWrite=""false"" />
       <property name=""PlusMinusToggleCommand"" type=""[external]"" canRead=""true"" canWrite=""false"" />
       <property name=""Space"" type=""[external]"" canRead=""true"" canWrite=""false"" />

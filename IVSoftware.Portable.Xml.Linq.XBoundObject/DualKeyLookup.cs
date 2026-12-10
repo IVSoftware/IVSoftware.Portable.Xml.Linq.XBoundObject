@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Diagnostics;
@@ -6,6 +7,32 @@ using System.Xml.Linq;
 
 namespace IVSoftware.Portable.Xml.Linq
 {
+    /// <summary>
+    /// Exposes read-only mappings from enum identities to XML elements.
+    /// </summary>
+    public interface IReadOnlyEnumToXElementDictionary : IReadOnlyDictionary<Enum, XElement>
+    { }
+
+    /// <summary>
+    /// Exposes read-only mappings from XML elements to enum identities.
+    /// </summary>
+    public interface IReadOnlyXElementToEnumDictionary : IReadOnlyDictionary<XElement, Enum>
+    { }
+
+    /// <summary>
+    /// Exposes both read-only lookup directions and collection change notifications.
+    /// </summary>
+    /// <remarks>
+    /// Select a named directional interface for ambiguous inherited members and enumeration.
+    /// DualKeyLookup exposes live mappings; returned XML elements remain mutable.
+    /// </remarks>
+    public interface IDualKeyLookup
+    : INotifyCollectionChanged
+    , IReadOnlyEnumToXElementDictionary
+    , IReadOnlyXElementToEnumDictionary
+    {
+    }
+
     /// <summary>
     /// Provides a bidirectional lookup between Enum values and XElement nodes.
     /// 
@@ -25,10 +52,24 @@ namespace IVSoftware.Portable.Xml.Linq
     /// </summary>
 
     [DebuggerDisplay("{Count}")]
-    public class DualKeyLookup : INotifyCollectionChanged
+    public class DualKeyLookup : IDualKeyLookup
     {
+        /// <summary>
+        /// Qualifies a mapping before either indexer changes lookup state or raises notifications.
+        /// </summary>
+        /// <remarks>
+        /// Ignored enum types retain their XML identities without claiming lookup entries.
+        /// Removal bypasses admission. Overrides can add policy while retaining the base rule.
+        /// </remarks>
+        protected virtual bool CanAddMapping(Enum id, XElement element)
+            => !id.GetType().IsDefined(typeof(DualKeyLookupIgnoreAttribute), false);
+
         private readonly Dictionary<Enum, XElement> _id2x = new Dictionary<Enum, XElement>();
-        public XElement this[Enum key, bool @throw = false]
+
+        /// <summary>
+        /// Looks up an element by enum identity and qualifies non-null mapping writes before mutation.
+        /// </summary>
+        public virtual XElement this[Enum key, bool @throw = false]
         {
             get =>
                 @throw
@@ -38,6 +79,8 @@ namespace IVSoftware.Portable.Xml.Linq
                 : null;
             set
             {
+                if (value is not null && !CanAddMapping(key, value)) return;
+
                 if (value is null)
                 {
                     if (_id2x.TryGetValue(key, out var xel))
@@ -97,7 +140,10 @@ namespace IVSoftware.Portable.Xml.Linq
         public event NotifyCollectionChangedEventHandler CollectionChanged; 
         public event EventHandler<BeforeModifyMappingCancelEventArgs> BeforeModifyMapping;
 
-        public Enum this[XElement key, bool @throw = false]
+        /// <summary>
+        /// Looks up an enum identity by element and qualifies non-null mapping writes before mutation.
+        /// </summary>
+        public virtual Enum this[XElement key, bool @throw = false]
         {
             get =>
                 @throw
@@ -107,6 +153,8 @@ namespace IVSoftware.Portable.Xml.Linq
                 : null;
             set
             {
+                if (value is not null && !CanAddMapping(value, key)) return;
+
                 if (value is null)
                 {
                     if (_x2id.TryGetValue(key, out var id))
@@ -186,5 +234,40 @@ namespace IVSoftware.Portable.Xml.Linq
         /// </remarks>
 
         public Dictionary<Enum, XElement>.KeyCollection EnumKeys => _id2x.Keys;
+
+        XElement IReadOnlyDictionary<Enum, XElement>.this[Enum key] => this[key, @throw: true];
+
+        Enum IReadOnlyDictionary<XElement, Enum>.this[XElement key] => this[key, @throw: true];
+
+        IEnumerable<Enum> IReadOnlyDictionary<Enum, XElement>.Keys => _id2x.Keys;
+
+        IEnumerable<XElement> IReadOnlyDictionary<Enum, XElement>.Values => _id2x.Values;
+
+        IEnumerable<XElement> IReadOnlyDictionary<XElement, Enum>.Keys => _x2id.Keys;
+
+        IEnumerable<Enum> IReadOnlyDictionary<XElement, Enum>.Values => _x2id.Values;
+
+        int IReadOnlyCollection<KeyValuePair<Enum, XElement>>.Count => Count;
+
+        int IReadOnlyCollection<KeyValuePair<XElement, Enum>>.Count => Count;
+
+        bool IReadOnlyDictionary<Enum, XElement>.ContainsKey(Enum key) => _id2x.ContainsKey(key);
+
+        bool IReadOnlyDictionary<XElement, Enum>.ContainsKey(XElement key) => _x2id.ContainsKey(key);
+
+        bool IReadOnlyDictionary<Enum, XElement>.TryGetValue(Enum key, out XElement value)
+            => _id2x.TryGetValue(key, out value);
+
+        bool IReadOnlyDictionary<XElement, Enum>.TryGetValue(XElement key, out Enum value)
+            => _x2id.TryGetValue(key, out value);
+
+        IEnumerator<KeyValuePair<Enum, XElement>> IEnumerable<KeyValuePair<Enum, XElement>>.GetEnumerator()
+            => _id2x.GetEnumerator();
+
+        IEnumerator<KeyValuePair<XElement, Enum>> IEnumerable<KeyValuePair<XElement, Enum>>.GetEnumerator()
+            => _x2id.GetEnumerator();
+
+        // The shared non-generic contract uses the enum-to-element direction.
+        IEnumerator IEnumerable.GetEnumerator() => _id2x.GetEnumerator();
     }
 }

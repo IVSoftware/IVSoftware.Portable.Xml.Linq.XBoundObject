@@ -120,6 +120,21 @@ ___
 
 ___
 
+## Reusable enum configurations (2.1.2-beta)
+
+Mark an enum with `DualKeyLookupIgnore` when its values may be reused in several XML locations:
+
+```csharp
+[DualKeyLookupIgnore]
+public enum ApplyCancel { Apply, Cancel }
+```
+
+`DualKeyLookup` skips these mapping writes in either direction, before mutation or notifications. `BuildNestedEnum` still creates the XML nodes and binds their enum identities; the marker only excludes lookup entries. Unmarked enums retain their existing behavior.
+
+Subclasses can refine admission through `CanAddMapping`; both indexers are virtual. A static `XBoundAttribute.ObjectBound` subscriber may replace the lookup's bound `Tag` with a subclass before `BuildNestedEnum` populates it.
+
+___
+
 ## Notes
 
 - Bound objects are runtime-only by design.

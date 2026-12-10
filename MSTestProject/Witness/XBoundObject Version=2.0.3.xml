@@ -2413,9 +2413,9 @@
     <properties>
       <property name="DefaultNewXElementName" type="[external]" canRead="true" canWrite="true" />
       <property name="DefaultPathAttributeName" type="[external]" canRead="true" canWrite="true" />
-      <property name="Placed" type="[external]" canRead="true" canWrite="true" />
-      <property name="PlacerResult" type="IVSoftware.Portable.Xml.Linq.XBoundObject.Placement.PlacerResult" canRead="true" canWrite="true" />
-      <property name="XResult" type="[external]" canRead="true" canWrite="true" />
+      <property name="Placed" type="[external]" canRead="true" canWrite="false" />
+      <property name="PlacerResult" type="IVSoftware.Portable.Xml.Linq.XBoundObject.Placement.PlacerResult" canRead="true" canWrite="false" />
+      <property name="XResult" type="[external]" canRead="true" canWrite="false" />
     </properties>
     <events />
     <fields />
@@ -3018,7 +3018,7 @@
       <property name="_depth" type="[external]" canRead="true" canWrite="true" />
       <property name="IsVisible" type="[external]" canRead="true" canWrite="true" />
       <property name="Parent" type="[external]" canRead="true" canWrite="true" />
-      <property name="PlusMinus" type="IVSoftware.Portable.Xml.Linq.XBoundObject.Placement.PlusMinus" canRead="true" canWrite="true" />
+      <property name="PlusMinus" type="IVSoftware.Portable.Xml.Linq.XBoundObject.Placement.PlusMinus" canRead="true" canWrite="false" />
       <property name="PlusMinusGlyph" type="[external]" canRead="true" canWrite="false" />
       <property name="PlusMinusToggleCommand" type="[external]" canRead="true" canWrite="false" />
       <property name="Space" type="[external]" canRead="true" canWrite="false" />

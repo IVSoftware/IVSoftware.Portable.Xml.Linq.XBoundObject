@@ -703,7 +703,7 @@ namespace IVSoftware.Portable.Xml.Linq.XBoundObject
 
         public static XElement SortAttributes<T>(this XElement @this) where T : Enum
         {
-            IDisposable disp = null;
+            IDisposable? disp = null;
             try
             {
                 disp = (@this.GetXObjectChangeEventSink()?.DisableXObjectChangeEvents.GetToken());
