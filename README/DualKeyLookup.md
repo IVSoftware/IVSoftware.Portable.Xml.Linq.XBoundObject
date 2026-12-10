@@ -20,6 +20,59 @@ This functionality is essential for **XML structures requiring hierarchical data
 • **Exception Handling Option** – Supports optional **strict retrieval** with an exception-throwing mode.  
 • **Dynamic Modification** – Easily **add, remove, and clear** mappings at runtime.
 
+#### Reusable enum configurations
+
+Apply `[DualKeyLookupIgnore]` to an enum whose values may occur in several XML
+locations. The lookup rejects mappings involving that enum in both directions,
+before mutation or collection notifications. `BuildNestedEnum` still creates
+each XML node and binds its enum identity, available through `node.To<Enum>()`.
+
+See the [attribute example and admission hook](../README.md#reusable-enum-configurations-212-beta)
+in the main README. XML identity and membership in a particular lookup are
+separate: ignored nodes retain their identities without claiming unique lookup entries.
+
+#### Read-only interfaces
+
+`DualKeyLookup` implements the public `IDualKeyLookup` interface, which combines
+`INotifyCollectionChanged` with two named dictionary interfaces:
+
+- `IReadOnlyEnumToXElementDictionary`: enum identities to XML elements.
+- `IReadOnlyXElementToEnumDictionary`: XML elements to enum identities.
+
+Select a direction to use inherited members such as `Keys`, `Values`, `Count`,
+and generic enumeration:
+
+```csharp
+IDualKeyLookup lookup = new DualKeyLookup();
+var forward = (IReadOnlyEnumToXElementDictionary)lookup;
+var reverse = (IReadOnlyXElementToEnumDictionary)lookup;
+
+foreach (var pair in forward)
+{
+    // pair.Key is an Enum; pair.Value is an XElement.
+}
+
+foreach (var pair in reverse)
+{
+    // pair.Key is an XElement; pair.Value is an Enum.
+}
+```
+
+Both dictionary interfaces provide `ContainsKey` and `TryGetValue`. Their indexers
+throw `KeyNotFoundException` for missing keys. The existing concrete indexers
+continue to return null for missing keys unless `@throw: true` is supplied.
+Interface indexer reads dispatch through those existing virtual strict getters.
+
+The interfaces expose live mappings, including previously obtained `Keys` and
+`Values` collections. Changes through the concrete instance remain visible and
+raise the existing `CollectionChanged` event with its original enum-to-element
+payloads. Read-only access prevents mapping writes through these interfaces;
+returned `XElement` objects remain mutable.
+
+Non-generic `IEnumerable` enumeration always returns `KeyValuePair<Enum, XElement>`,
+including when accessed through the reverse interface. Select the named reverse
+interface's generic enumeration when reverse pairs are required.
+
 ---
 
 
