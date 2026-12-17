@@ -135,6 +135,26 @@ Subclasses can refine admission through `CanAddMapping`; both indexers are virtu
 
 ___
 
+## Release 2.1.3-beta.0
+
+Strict `DualKeyLookup` overwrites (`@throw: true`) publish a Common
+`ThrowHard<InvalidOperationException>` diagnostic in either lookup direction.
+An unhandled diagnostic throws; a handled diagnostic returns without changing
+either mapping or publishing collection changes. `BeforeModifyMapping` can
+still cancel the request before the diagnostic is raised.
+
+`XBoundAttribute.Tag` assignment remains silent, matching the published
+`2.1.2-rc` behavior. Binding helpers raise `ObjectBound`; an event handler can
+upgrade the bound object without recursively raising that event again.
+
+`CollectionChanged` and `BeforeModifyMapping` have nullable event annotations.
+The CLR event types, `netstandard2.0` target, and dependency versions are retained.
+
+Release verification is recorded in
+[the local verification report](verification/release-2.1.3-beta.0/README.md).
+
+___
+
 ## Notes
 
 - Bound objects are runtime-only by design.

@@ -1,4 +1,7 @@
-﻿using System;
+﻿using IVSoftware.Portable.Common.Exceptions;
+using IVSoftware.Portable.Disposable;
+using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Xml.Linq;
@@ -13,7 +16,7 @@ namespace IVSoftware.Portable.Xml.Linq
         public XBoundAttribute(
             XName name, 
             object tag,
-            string text = null,
+            string? text = null,
             SetOption options = SetOption.NameToLower)
         : base(
               name: getSafeName(name, tag, text, options),
@@ -34,7 +37,7 @@ namespace IVSoftware.Portable.Xml.Linq
         private static string getSafeName(
             XName xname,
             object tag,
-            string text = null,
+            string? text = null,
             SetOption options = SetOption.NameToLower)
         {
             var name = xname?.LocalName;
@@ -55,28 +58,62 @@ namespace IVSoftware.Portable.Xml.Linq
 
         private static string getSafeValue(
            object tag,
-           string text = null,
+           string? text = null,
            SetOption options = SetOption.NameToLower)
         {
             if (tag == null)
             {
-                throw new ArgumentNullException(nameof(tag));
+                tag.ThrowHard<ArgumentNullException>(nameof(tag));
             }
 
             if (!string.IsNullOrWhiteSpace(text))
             {
                 return options.HasFlag(SetOption.ValueToLower)
-                    ? text.ToLower()
-                    : text;
+                    ? text!.ToLower()
+                    : text!;
             }
 
             // Default fallback: derive from tag
-            return getNameForType(tag);
+            return getNameForType(tag!);
         }
 
-        internal void RaiseObjectBound(XElement xel) =>
-            ObjectBound?.Invoke(xel, new ObjectBoundEventArgs(this));
+        internal void RaiseObjectBound(XElement xel)
+        {
+            using (_dhostObjectBound.GetToken(this))
+            {
+                try
+                {
+                    if (_dhostObjectBound.AddVisited(this))
+                    {
+                        ObjectBound?.Invoke(xel, new ObjectBoundEventArgs(Tag));
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // New contract ∴ soft
+                    this.RethrowSoft(ex);
+                }
+            }
+        }
 
+        internal void RaiseBoundObjectChanged(XElement xel)
+        {
+            using (_dhostBoundObjectChanged.GetToken(sender: this))
+            {
+                try
+                {
+                    if (_dhostBoundObjectChanged.AddVisited(this))
+                    {
+                        BoundObjectChanged?.Invoke(xel, new ObjectBoundEventArgs(this));
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // New contract ∴ soft
+                    this.RethrowSoft(ex);
+                }
+            }
+        }
 
         /// <summary>
         /// Copy-Construct from another XBoundAttribute
@@ -107,22 +144,34 @@ namespace IVSoftware.Portable.Xml.Linq
 			Tag = tag;
         }
 
+        /// <summary>
+        /// Retains the runtime object without raising a binding notification on assignment.
+        /// </summary>
         public object Tag
         {
             get => _tag;
             set
             {
-                if (!Equals(_tag, value))
+                if (value is null)
                 {
-                    _tag = value;
-                    if (Parent is XElement pxel)
+                    this.ThrowHard<InvalidOperationException>("Tag cannot be set to null.");
+                }
+                else if (_dhostBoundObjectChanged.ContainsVisited(this))
+                {
+                    this.ThrowHard<InvalidOperationException>("Reentrancy detected.");
+                }
+                else
+                {
+                    if (!Equals(_tag, value))
                     {
-                        RaiseObjectBound(pxel);
+                        _tag = value;
+                        RaiseBoundObjectChanged(Parent);
                     }
                 }
             }
         }
         object _tag = default!;
+
 
 		private static string getNameForType(object tag)
 		{
@@ -136,7 +185,43 @@ namespace IVSoftware.Portable.Xml.Linq
                 return $"[{tag.GetType().Name.Split('`')[0]}]";
             }
         }
-        public static event ObjectBoundEventHandler ObjectBound;
+
+        /// <summary>
+        /// Notifies static listener that an object has been bound to an XElement. 
+        /// </summary>
+        public static event ObjectBoundEventHandler? ObjectBound;
+        DHostVisited _dhostObjectBound = new();
+
+        /// <summary>
+        /// Notifies static listener that the object represented by an XBoundAttribute has been changed. 
+        /// </summary>
+        public static event ObjectBoundEventHandler? BoundObjectChanged;
+        DHostVisited _dhostBoundObjectChanged = new();
+    }
+
+    class DHostVisited : DisposableHost
+    {
+        protected override void OnFinalDispose(FinalDisposeEventArgs e)
+        {
+            base.OnFinalDispose(e);
+            _visited.Clear();
+        }
+        readonly HashSet<XBoundAttribute> _visited = new();
+        public bool AddVisited(XBoundAttribute xba)
+        {
+            lock(_lock)
+            {
+                return _visited.Add(xba);
+            }
+        }
+        public bool ContainsVisited(XBoundAttribute xba)
+        {
+            lock(_lock)
+            {
+                return _visited.Contains(xba);
+            }
+        }
+        object _lock = new();
     }
 
     public delegate void ObjectBoundEventHandler(object sender, ObjectBoundEventArgs e);

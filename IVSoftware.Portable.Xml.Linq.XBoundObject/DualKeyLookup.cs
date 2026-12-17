@@ -124,6 +124,7 @@ namespace IVSoftware.Portable.Xml.Linq
                             {
                                 this.ThrowHard<InvalidOperationException>(
                                     "Cannot overwrite existing mapping with a different value when 'throw' is set.");
+                                return;
                             }
                             else
                             {
@@ -196,6 +197,7 @@ namespace IVSoftware.Portable.Xml.Linq
                             {
                                 this.ThrowHard<InvalidOperationException>(
                                     "Cannot overwrite existing mapping with a different value when 'throw' is set.");
+                                return;
                             }
                             else
                             {
