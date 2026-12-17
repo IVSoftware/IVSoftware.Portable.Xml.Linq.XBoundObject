@@ -1,0 +1,39 @@
+{
+  "version": "2.1.3-beta.0",
+  "status": "Verified local release candidate; not published",
+  "verifiedUtc": "2026-12-17T20:44:32.284466+00:00",
+  "machine": "ASTRALIS",
+  "sourceBaseCommit": "4b228c0",
+  "handwritten": {
+    "total": 39,
+    "failed": 0,
+    "succeeded": 39,
+    "skipped": 0
+  },
+  "nemesisSource": {
+    "total": 20,
+    "failed": 0,
+    "succeeded": 20,
+    "skipped": 0
+  },
+  "nemesisPackagedRelease": {
+    "total": 20,
+    "failed": 0,
+    "succeeded": 20,
+    "skipped": 0
+  },
+  "uniqueSourceCases": 59,
+  "package": "D:\\Codex\\IVSoftware\\IVSoftware.Portable.Xml.Linq.XBoundObject\\IVSoftware.Portable.Xml.Linq.XBoundObject\\bin\\Release\\IVSoftware.Portable.Xml.Linq.XBoundObject.2.1.3-beta.0.nupkg",
+  "packageSha256": "fdcd78653bb9a05ddfe583c664e57b68d85c1bdc0cfa7713e0975f1bcf119903",
+  "assemblySha256": "cef3dc0408b5a17c092ddd196902e6b845b365f34a81b4abd8541e6ef077e84b",
+  "strongNameVerified": true,
+  "oldDraftPreserved": {
+    "package": "D:\\Codex\\IVSoftware\\IVSoftware.Portable.Xml.Linq.XBoundObject\\verification\\release-2.1.3-beta.0-final\\previous-draft\\IVSoftware.Portable.Xml.Linq.XBoundObject.2.1.3-beta.0.nupkg",
+    "reason": "Earlier local draft preserved for corrected beta.0 release preparation.",
+    "sha256": "1535d63bb497c2d881a2382d77b0cd9b0aa67a44874c61f824a4c165e595ddd0"
+  },
+  "gitWrites": false,
+  "remoteAccess": false,
+  "publication": false,
+  "handwrittenCallbackAuthor": "Developer"
+}

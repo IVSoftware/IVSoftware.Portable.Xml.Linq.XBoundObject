@@ -42,9 +42,11 @@ public class TestClass_Events
         void localOnBoundObjectChanged(object? sender, ObjectBoundEventArgs e)
         {
             countBOC++;
-            if(e.BoundObject is XBoundAttribute xba)
+            if(sender is XBoundAttribute xba)
             {
+                Assert.IsInstanceOfType<TestItem>(e.BoundObject);
                 xba.Tag = 1;
+                Assert.IsInstanceOfType<TestItem>(xba.Tag);
             }
         }
         void localOnBeginThrowOrAdvise(object? sender, Throw e)

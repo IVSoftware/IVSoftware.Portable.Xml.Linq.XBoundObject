@@ -29,7 +29,7 @@ namespace IVSoftware.Portable.Xml.Linq.XBoundObject
                 text: text,
                 options: options);
             xel.Add(xbo);
-            xbo.RaiseObjectBound(xel);
+            xbo.RaiseObjectBound();
         }
 
         /// <summary>

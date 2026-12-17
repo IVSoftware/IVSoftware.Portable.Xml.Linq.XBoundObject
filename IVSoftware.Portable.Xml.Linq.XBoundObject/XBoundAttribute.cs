@@ -77,7 +77,7 @@ namespace IVSoftware.Portable.Xml.Linq
             return getNameForType(tag!);
         }
 
-        internal void RaiseObjectBound(XElement xel)
+        internal void RaiseObjectBound()
         {
             using (_dhostObjectBound.GetToken(this))
             {
@@ -85,7 +85,7 @@ namespace IVSoftware.Portable.Xml.Linq
                 {
                     if (_dhostObjectBound.AddVisited(this))
                     {
-                        ObjectBound?.Invoke(xel, new ObjectBoundEventArgs(Tag));
+                        ObjectBound?.Invoke(Parent, new ObjectBoundEventArgs(this));
                     }
                 }
                 catch (Exception ex)
@@ -96,7 +96,7 @@ namespace IVSoftware.Portable.Xml.Linq
             }
         }
 
-        internal void RaiseBoundObjectChanged(XElement xel)
+        internal void RaiseBoundObjectChanged()
         {
             using (_dhostBoundObjectChanged.GetToken(sender: this))
             {
@@ -104,7 +104,7 @@ namespace IVSoftware.Portable.Xml.Linq
                 {
                     if (_dhostBoundObjectChanged.AddVisited(this))
                     {
-                        BoundObjectChanged?.Invoke(xel, new ObjectBoundEventArgs(this));
+                        BoundObjectChanged?.Invoke(this, new ObjectBoundEventArgs(Tag));
                     }
                 }
                 catch (Exception ex)
@@ -145,8 +145,13 @@ namespace IVSoftware.Portable.Xml.Linq
         }
 
         /// <summary>
-        /// Retains the runtime object without raising a binding notification on assignment.
+        /// Retains a non-null runtime object and announces accepted changes separately from binding.
         /// </summary>
+        /// <remarks>
+        /// - Raises BoundObjectChanged after assignment, including constructor initialization.
+        /// - Equal assignments are silent outside an active change notification.
+        /// - Null or reentrant assignments are rejected through Common's ThrowHard mechanism.
+        /// </remarks>
         public object Tag
         {
             get => _tag;
@@ -165,7 +170,7 @@ namespace IVSoftware.Portable.Xml.Linq
                     if (!Equals(_tag, value))
                     {
                         _tag = value;
-                        RaiseBoundObjectChanged(Parent);
+                        RaiseBoundObjectChanged();
                     }
                 }
             }
@@ -187,14 +192,25 @@ namespace IVSoftware.Portable.Xml.Linq
         }
 
         /// <summary>
-        /// Notifies static listener that an object has been bound to an XElement. 
+        /// Reports an attribute bound to its parent element.
         /// </summary>
+        /// <remarks>
+        /// - Sender is the parent XElement; BoundObject is the XBoundAttribute containing the Tag.
+        /// - Binding helpers raise this event after attaching the attribute.
+        /// - Subscriber failures are reported through Common's RethrowSoft mechanism.
+        /// </remarks>
         public static event ObjectBoundEventHandler? ObjectBound;
         DHostVisited _dhostObjectBound = new();
 
         /// <summary>
-        /// Notifies static listener that the object represented by an XBoundAttribute has been changed. 
+        /// Reports an accepted change to the runtime object held in Tag.
         /// </summary>
+        /// <remarks>
+        /// - Sender is the XBoundAttribute; BoundObject is the newly accepted Tag.
+        /// - Constructor initialization can notify before the attribute has a parent.
+        /// - The per-attribute guard rejects nested Tag assignments during this notification.
+        /// - Subscriber failures are reported through Common's RethrowSoft mechanism.
+        /// </remarks>
         public static event ObjectBoundEventHandler? BoundObjectChanged;
         DHostVisited _dhostBoundObjectChanged = new();
     }

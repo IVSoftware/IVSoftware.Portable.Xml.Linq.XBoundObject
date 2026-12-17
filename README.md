@@ -143,15 +143,31 @@ An unhandled diagnostic throws; a handled diagnostic returns without changing
 either mapping or publishing collection changes. `BeforeModifyMapping` can
 still cancel the request before the diagnostic is raised.
 
-`XBoundAttribute.Tag` assignment remains silent, matching the published
-`2.1.2-rc` behavior. Binding helpers raise `ObjectBound`; an event handler can
-upgrade the bound object without recursively raising that event again.
+Binding and replacement have separate notifications:
 
-`CollectionChanged` and `BeforeModifyMapping` have nullable event annotations.
-The CLR event types, `netstandard2.0` target, and dependency versions are retained.
+| Event | Sender | `ObjectBoundEventArgs.BoundObject` |
+| --- | --- | --- |
+| `ObjectBound` | Parent `XElement` | The `XBoundAttribute`, including its `Tag` |
+| `BoundObjectChanged` | The `XBoundAttribute` | The newly accepted `Tag` |
 
-Release verification is recorded in
-[the local verification report](verification/release-2.1.3-beta.0/README.md).
+Binding helpers raise `ObjectBound` after attaching the attribute. Assigning an
+accepted, changed `Tag` raises `BoundObjectChanged`, including constructor
+initialization before the attribute has a parent. Changing the bound object
+does not raise `ObjectBound` again.
+
+`Tag` remains non-nullable. Null assignments and reentrant assignments to the
+same attribute during its change notification publish Common `ThrowHard`
+diagnostics and leave the accepted value intact. Different attributes can notify
+within the same call chain; a cycle back to an active attribute is rejected.
+The guard settles after dispatch so later changes can notify normally. Equal
+assignments outside an active change notification are silent.
+
+Subscriber exceptions are reported through Common `RethrowSoft`. A subscriber
+failure ends the current multicast dispatch; later changes can notify again.
+
+`CollectionChanged`, `BeforeModifyMapping`, and `ObjectBound` have nullable
+event annotations. Existing CLR event types, the `netstandard2.0` target, and
+dependency versions are retained.
 
 ___
 
