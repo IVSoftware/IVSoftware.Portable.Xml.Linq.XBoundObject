@@ -1,4 +1,5 @@
-﻿using System;
+﻿using IVSoftware.Portable.Common.Exceptions;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -83,7 +84,7 @@ namespace IVSoftware.Portable.Xml.Linq
                 ? _id2x[key]
                 : _id2x.TryGetValue(key, out var xel)
                 ? xel
-                : null;
+                : null!;
             set
             {
                 if (value is not null && !CanAddMapping(key, value)) return;
@@ -121,13 +122,13 @@ namespace IVSoftware.Portable.Xml.Linq
 
                             if (@throw)
                             {
-                                throw new InvalidOperationException(
+                                this.ThrowHard<InvalidOperationException>(
                                     "Cannot overwrite existing mapping with a different value when 'throw' is set.");
                             }
                             else
                             {
                                 // Eradicate the previous pair.
-                                this[key] = null;
+                                this[key] = null!;
                             }
                         }
                     }
@@ -144,8 +145,8 @@ namespace IVSoftware.Portable.Xml.Linq
         }
         private readonly Dictionary<XElement, Enum> _x2id = new Dictionary<XElement, Enum>();
 
-        public event NotifyCollectionChangedEventHandler CollectionChanged;
-        public event EventHandler<BeforeModifyMappingCancelEventArgs> BeforeModifyMapping;
+        public event NotifyCollectionChangedEventHandler? CollectionChanged;
+        public event EventHandler<BeforeModifyMappingCancelEventArgs>? BeforeModifyMapping;
 
         /// <summary>
         /// Looks up an enum identity by element and qualifies non-null mapping writes before mutation.
@@ -157,7 +158,7 @@ namespace IVSoftware.Portable.Xml.Linq
                 ? _x2id[key]
                 : _x2id.TryGetValue(key, out var id)
                 ? id
-                : null;
+                : null!;
             set
             {
                 if (value is not null && !CanAddMapping(value, key)) return;
@@ -193,13 +194,13 @@ namespace IVSoftware.Portable.Xml.Linq
                             if (e.Cancel) return;
                             if (@throw)
                             {
-                                throw new InvalidOperationException(
+                                this.ThrowHard<InvalidOperationException>(
                                     "Cannot overwrite existing mapping with a different value when 'throw' is set.");
                             }
                             else
                             {
                                 // Eradicate the previous pair.
-                                this[key] = null;
+                                this[key] = null!;
                             }
                         }
                     }
