@@ -135,6 +135,42 @@ Subclasses can refine admission through `CanAddMapping`; both indexers are virtu
 
 ___
 
+## Release 2.1.3-beta.0
+
+Strict `DualKeyLookup` overwrites (`@throw: true`) publish a Common
+`ThrowHard<InvalidOperationException>` diagnostic in either lookup direction.
+An unhandled diagnostic throws; a handled diagnostic returns without changing
+either mapping or publishing collection changes. `BeforeModifyMapping` can
+still cancel the request before the diagnostic is raised.
+
+Binding and replacement have separate notifications:
+
+| Event | Sender | `ObjectBoundEventArgs.BoundObject` |
+| --- | --- | --- |
+| `ObjectBound` | Parent `XElement` | The `XBoundAttribute`, including its `Tag` |
+| `BoundObjectChanged` | The `XBoundAttribute` | The newly accepted `Tag` |
+
+Binding helpers raise `ObjectBound` after attaching the attribute. Assigning an
+accepted, changed `Tag` raises `BoundObjectChanged`, including constructor
+initialization before the attribute has a parent. Changing the bound object
+does not raise `ObjectBound` again.
+
+`Tag` remains non-nullable. Null assignments and reentrant assignments to the
+same attribute during its change notification publish Common `ThrowHard`
+diagnostics and leave the accepted value intact. Different attributes can notify
+within the same call chain; a cycle back to an active attribute is rejected.
+The guard settles after dispatch so later changes can notify normally. Equal
+assignments outside an active change notification are silent.
+
+Subscriber exceptions are reported through Common `RethrowSoft`. A subscriber
+failure ends the current multicast dispatch; later changes can notify again.
+
+`CollectionChanged`, `BeforeModifyMapping`, and `ObjectBound` have nullable
+event annotations. Existing CLR event types, the `netstandard2.0` target, and
+dependency versions are retained.
+
+___
+
 ## Notes
 
 - Bound objects are runtime-only by design.

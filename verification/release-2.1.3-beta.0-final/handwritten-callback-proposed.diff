@@ -1,0 +1,5 @@
+--- a/MSTestProject/TestClass_Events.cs
++++ b/MSTestProject/TestClass_Events.cs
+@@
+-            if(e.BoundObject is XBoundAttribute xba)
++            if(sender is XBoundAttribute xba)

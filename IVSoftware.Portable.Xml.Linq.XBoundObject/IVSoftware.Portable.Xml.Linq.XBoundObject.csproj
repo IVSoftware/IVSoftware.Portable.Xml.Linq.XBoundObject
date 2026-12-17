@@ -14,19 +14,28 @@
 		<LangVersion>latest</LangVersion>
 		<Nullable>enable</Nullable>
 		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-		<Author>Thomas C. Gregor</Author>
-		<Owner>IVSoftware LLC</Owner>
+		<Authors>Thomas C. Gregor</Authors>
+		<Owners>IVSoftware LLC</Owners>
 		<Copyright>Copyright © 2023-2026 IVSoftware LLC</Copyright>
 		<FileVersion>$(AssemblyVersion)</FileVersion>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
-		<BaseVersion>2.1.2</BaseVersion>
+		<BaseVersion>2.1.3</BaseVersion>
 		<VersionPrefix>$(BaseVersion)</VersionPrefix>
-		<VersionSuffix>rc</VersionSuffix>
+		<VersionSuffix>beta.0</VersionSuffix>
 		<PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
 
 		<PackageReleaseNotes>
+            2.1.3-beta.0
+            - Strict DualKeyLookup overwrite failures in both indexer directions now publish Common ThrowHard diagnostics; unhandled failures still throw InvalidOperationException.
+            - Handled strict-overwrite diagnostics preserve both lookup directions and emit no collection changes. BeforeModifyMapping cancellation still precedes the diagnostic.
+            - Separated binding from Tag changes: ObjectBound retains its parent XElement sender and XBoundAttribute payload; the new BoundObjectChanged event uses the XBoundAttribute sender and accepted Tag payload.
+            - Added per-attribute notification guards. Null and reentrant Tag assignments publish ThrowHard diagnostics without replacing the accepted object; guards settle after dispatch so later changes can notify.
+            - Notification subscriber exceptions are reported through Common RethrowSoft. Constructor initialization may raise BoundObjectChanged before the attribute has a parent.
+            - CollectionChanged, BeforeModifyMapping, and ObjectBound have nullable event annotations; existing CLR event types are unchanged.
+            - Retains netstandard2.0 and the existing dependency versions. Corrected NuGet author metadata.
+
             2.1.2-rc
             - Updated WatchdogTimer to 2.0.0-rc; Common 1.1.2, Disposable 2.0.0, and Threading 2.0.0 remain at current stable versions.
             - DualKeyLookup now implements public IDualKeyLookup with named IReadOnlyEnumToXElementDictionary and IReadOnlyXElementToEnumDictionary interfaces.

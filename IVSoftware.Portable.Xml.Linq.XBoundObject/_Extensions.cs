@@ -19,8 +19,8 @@ namespace IVSoftware.Portable.Xml.Linq.XBoundObject
         public static void SetBoundAttributeValue(
             this XElement xel,
             object tag,
-            string name = null,
-            string text = null,
+            string? name = null,
+            string? text = null,
             SetOption options = SetOption.NameToLower)
         {
             var xbo = new XBoundAttribute(
@@ -29,7 +29,7 @@ namespace IVSoftware.Portable.Xml.Linq.XBoundObject
                 text: text,
                 options: options);
             xel.Add(xbo);
-            xbo.RaiseObjectBound(xel);
+            xbo.RaiseObjectBound();
         }
 
         /// <summary>
@@ -39,7 +39,7 @@ namespace IVSoftware.Portable.Xml.Linq.XBoundObject
             this XElement xel,
             object tag,
             Enum stdName,
-            string text = null,
+            string? text = null,
             SetOption options = SetOption.NameToLower) =>
                 xel.SetBoundAttributeValue(
                     tag,
@@ -53,8 +53,8 @@ namespace IVSoftware.Portable.Xml.Linq.XBoundObject
         public static XElement WithBoundAttributeValue(
             this XElement @this,
             object tag,
-            string name = null,
-            string text = null,
+            string? name = null,
+            string? text = null,
             SetOption options = SetOption.NameToLower)
         {
             @this.SetBoundAttributeValue(tag, name, text, options);
@@ -68,7 +68,7 @@ namespace IVSoftware.Portable.Xml.Linq.XBoundObject
             this XElement @this,
             object tag,
             Enum stdName,
-            string text = null,
+            string? text = null,
             SetOption options = SetOption.NameToLower)
         {
             @this.SetBoundAttributeValue(tag, stdName, text, options);
@@ -91,7 +91,7 @@ namespace IVSoftware.Portable.Xml.Linq.XBoundObject
         /// of warning the developer using a debug assert when this edge case occurs. THE EASY FIX when using
         /// named enum types is to always request them as nullable T? i.e. T = "MyNamedEnumType?"
         /// </remarks>
-        public static T To<T>(
+        public static T? To<T>(
             this XElement xel,
             bool @throw = false)
         {
@@ -156,7 +156,7 @@ namespace IVSoftware.Portable.Xml.Linq.XBoundObject
         /// otherwise the operation fails. If the rule is loose, the method attempts to locate a standard XAttribute using the 
         /// lower-case type as the attribute Name and if that is found uses the attribute value to parse the named enum value.
         /// </remarks>
-        public static T To<T>(
+        public static T? To<T>(
             this XElement xel,
             EnumParsingOption enumParsingOption,
             bool @throw = false)
@@ -551,7 +551,7 @@ namespace IVSoftware.Portable.Xml.Linq.XBoundObject
         /// <summary>
         /// Returns the first ancestor that Has XBoundAttribute of type T.
         /// </summary>
-        public static T AncestorOfType<T>(this XElement @this, bool includeSelf = false, bool @throw = false)
+        public static T? AncestorOfType<T>(this XElement @this, bool includeSelf = false, bool @throw = false)
         {
             if (@throw)
             {

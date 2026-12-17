@@ -1,4 +1,5 @@
-﻿using System;
+﻿using IVSoftware.Portable.Common.Exceptions;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -31,6 +32,13 @@ namespace IVSoftware.Portable.Xml.Linq
     , IReadOnlyEnumToXElementDictionary
     , IReadOnlyXElementToEnumDictionary
     {
+        XElement this[Enum key, bool @throw = false] { get; set; }
+        Enum this[XElement key, bool @throw = false] { get; set; }
+        Dictionary<Enum, XElement>.KeyCollection EnumKeys { get; }
+
+        event EventHandler<BeforeModifyMappingCancelEventArgs> BeforeModifyMapping;
+
+        void Clear();
     }
 
     /// <summary>
@@ -76,7 +84,7 @@ namespace IVSoftware.Portable.Xml.Linq
                 ? _id2x[key]
                 : _id2x.TryGetValue(key, out var xel)
                 ? xel
-                : null;
+                : null!;
             set
             {
                 if (value is not null && !CanAddMapping(key, value)) return;
@@ -86,12 +94,12 @@ namespace IVSoftware.Portable.Xml.Linq
                     if (_id2x.TryGetValue(key, out var xel))
                     {
                         _id2x.Remove(key);
-                        if(_x2id.ContainsKey(xel))
+                        if (_x2id.ContainsKey(xel))
                         {
                             _x2id.Remove(xel);
                         }
                         CollectionChanged?.Invoke(
-                            this, 
+                            this,
                             new NotifyCollectionChangedEventArgs(
                                 NotifyCollectionChangedAction.Remove,
                                 new KeyValuePair<Enum, XElement>(key, xel)));
@@ -102,7 +110,7 @@ namespace IVSoftware.Portable.Xml.Linq
                 {
                     if (this[key] is XElement prevXEL)
                     {
-                        if(Equals(value, prevXEL))
+                        if (Equals(value, prevXEL))
                         {
                             return;
                         }
@@ -114,20 +122,21 @@ namespace IVSoftware.Portable.Xml.Linq
 
                             if (@throw)
                             {
-                                throw new InvalidOperationException(
+                                this.ThrowHard<InvalidOperationException>(
                                     "Cannot overwrite existing mapping with a different value when 'throw' is set.");
+                                return;
                             }
                             else
                             {
                                 // Eradicate the previous pair.
-                                this[key] = null;
+                                this[key] = null!;
                             }
                         }
                     }
                     _id2x[key] = value;
-                    _x2id[value] = key; 
+                    _x2id[value] = key;
                     CollectionChanged?.Invoke(
-                        this, 
+                        this,
                         new NotifyCollectionChangedEventArgs(
                             NotifyCollectionChangedAction.Add,
                             new KeyValuePair<Enum, XElement>(key, value)));
@@ -135,10 +144,10 @@ namespace IVSoftware.Portable.Xml.Linq
                 }
             }
         }
-        private readonly Dictionary<XElement, Enum> _x2id = new Dictionary<XElement, Enum>(); 
+        private readonly Dictionary<XElement, Enum> _x2id = new Dictionary<XElement, Enum>();
 
-        public event NotifyCollectionChangedEventHandler CollectionChanged; 
-        public event EventHandler<BeforeModifyMappingCancelEventArgs> BeforeModifyMapping;
+        public event NotifyCollectionChangedEventHandler? CollectionChanged;
+        public event EventHandler<BeforeModifyMappingCancelEventArgs>? BeforeModifyMapping;
 
         /// <summary>
         /// Looks up an enum identity by element and qualifies non-null mapping writes before mutation.
@@ -150,7 +159,7 @@ namespace IVSoftware.Portable.Xml.Linq
                 ? _x2id[key]
                 : _x2id.TryGetValue(key, out var id)
                 ? id
-                : null;
+                : null!;
             set
             {
                 if (value is not null && !CanAddMapping(value, key)) return;
@@ -186,18 +195,19 @@ namespace IVSoftware.Portable.Xml.Linq
                             if (e.Cancel) return;
                             if (@throw)
                             {
-                                throw new InvalidOperationException(
+                                this.ThrowHard<InvalidOperationException>(
                                     "Cannot overwrite existing mapping with a different value when 'throw' is set.");
+                                return;
                             }
                             else
                             {
                                 // Eradicate the previous pair.
-                                this[key] = null;
+                                this[key] = null!;
                             }
                         }
                     }
                     _x2id[key] = value;
-                    _id2x[value] = key; 
+                    _id2x[value] = key;
                     CollectionChanged?.Invoke(
                         this,
                         new NotifyCollectionChangedEventArgs(
@@ -218,9 +228,9 @@ namespace IVSoftware.Portable.Xml.Linq
         public void Clear()
         {
             _x2id.Clear();
-            _id2x.Clear(); 
+            _id2x.Clear();
             CollectionChanged?.Invoke(
-                this, 
+                this,
                 new NotifyCollectionChangedEventArgs(
                 NotifyCollectionChangedAction.Reset));
         }

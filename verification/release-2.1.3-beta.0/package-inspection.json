@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "package": "D:\\Codex\\IVSoftware\\IVSoftware.Portable.Xml.Linq.XBoundObject\\IVSoftware.Portable.Xml.Linq.XBoundObject\\bin\\Release\\IVSoftware.Portable.Xml.Linq.XBoundObject.2.1.3-beta.0.nupkg",
+  "sha256": "1535d63bb497c2d881a2382d77b0cd9b0aa67a44874c61f824a4c165e595ddd0",
+  "assemblySha256": "7d076aec68a2326e6a3cb9423b2e5c22f5199d89b6870d8d875ce8e92788a6b3",
+  "id": "IVSoftware.Portable.Xml.Linq.XBoundObject",
+  "version": "2.1.3-beta.0",
+  "authors": "Thomas C. Gregor",
+  "dependencies": {
+    "IVSoftware.Portable.Common": "1.1.2",
+    "IVSoftware.Portable.Disposable": "2.0.0",
+    "IVSoftware.Portable.Threading": "2.0.0",
+    "IVSoftware.Portable.WatchdogTimer": "2.0.0-rc"
+  },
+  "files": [
+    "_rels/.rels",
+    "IVSoftware.Portable.Xml.Linq.XBoundObject.nuspec",
+    "README.md",
+    "README/XBoundClickableObjects.md",
+    "ivs-nuget-logo.8.png",
+    "lib/netstandard2.0/IVSoftware.Portable.Xml.Linq.XBoundObject.dll",
+    "[Content_Types].xml",
+    "package/services/metadata/core-properties/nuget.psmdcp"
+  ],
+  "publication": "Local artifact only; not installed in a feed or published."
+}
