@@ -31,6 +31,13 @@ namespace IVSoftware.Portable.Xml.Linq
     , IReadOnlyEnumToXElementDictionary
     , IReadOnlyXElementToEnumDictionary
     {
+        XElement this[Enum key, bool @throw = false] { get; set; }
+        Enum this[XElement key, bool @throw = false] { get; set; }
+        Dictionary<Enum, XElement>.KeyCollection EnumKeys { get; }
+
+        event EventHandler<BeforeModifyMappingCancelEventArgs> BeforeModifyMapping;
+
+        void Clear();
     }
 
     /// <summary>
@@ -86,12 +93,12 @@ namespace IVSoftware.Portable.Xml.Linq
                     if (_id2x.TryGetValue(key, out var xel))
                     {
                         _id2x.Remove(key);
-                        if(_x2id.ContainsKey(xel))
+                        if (_x2id.ContainsKey(xel))
                         {
                             _x2id.Remove(xel);
                         }
                         CollectionChanged?.Invoke(
-                            this, 
+                            this,
                             new NotifyCollectionChangedEventArgs(
                                 NotifyCollectionChangedAction.Remove,
                                 new KeyValuePair<Enum, XElement>(key, xel)));
@@ -102,7 +109,7 @@ namespace IVSoftware.Portable.Xml.Linq
                 {
                     if (this[key] is XElement prevXEL)
                     {
-                        if(Equals(value, prevXEL))
+                        if (Equals(value, prevXEL))
                         {
                             return;
                         }
@@ -125,9 +132,9 @@ namespace IVSoftware.Portable.Xml.Linq
                         }
                     }
                     _id2x[key] = value;
-                    _x2id[value] = key; 
+                    _x2id[value] = key;
                     CollectionChanged?.Invoke(
-                        this, 
+                        this,
                         new NotifyCollectionChangedEventArgs(
                             NotifyCollectionChangedAction.Add,
                             new KeyValuePair<Enum, XElement>(key, value)));
@@ -135,9 +142,9 @@ namespace IVSoftware.Portable.Xml.Linq
                 }
             }
         }
-        private readonly Dictionary<XElement, Enum> _x2id = new Dictionary<XElement, Enum>(); 
+        private readonly Dictionary<XElement, Enum> _x2id = new Dictionary<XElement, Enum>();
 
-        public event NotifyCollectionChangedEventHandler CollectionChanged; 
+        public event NotifyCollectionChangedEventHandler CollectionChanged;
         public event EventHandler<BeforeModifyMappingCancelEventArgs> BeforeModifyMapping;
 
         /// <summary>
@@ -197,7 +204,7 @@ namespace IVSoftware.Portable.Xml.Linq
                         }
                     }
                     _x2id[key] = value;
-                    _id2x[value] = key; 
+                    _id2x[value] = key;
                     CollectionChanged?.Invoke(
                         this,
                         new NotifyCollectionChangedEventArgs(
@@ -218,9 +225,9 @@ namespace IVSoftware.Portable.Xml.Linq
         public void Clear()
         {
             _x2id.Clear();
-            _id2x.Clear(); 
+            _id2x.Clear();
             CollectionChanged?.Invoke(
-                this, 
+                this,
                 new NotifyCollectionChangedEventArgs(
                 NotifyCollectionChangedAction.Reset));
         }

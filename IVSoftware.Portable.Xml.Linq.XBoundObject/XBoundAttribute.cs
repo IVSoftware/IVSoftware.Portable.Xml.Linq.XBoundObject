@@ -106,7 +106,23 @@ namespace IVSoftware.Portable.Xml.Linq
 			if (tag == null) throw new ArgumentNullException("tag");
 			Tag = tag;
         }
-        public object Tag { get; set; }
+
+        public object Tag
+        {
+            get => _tag;
+            set
+            {
+                if (!Equals(_tag, value))
+                {
+                    _tag = value;
+                    if (Parent is XElement pxel)
+                    {
+                        RaiseObjectBound(pxel);
+                    }
+                }
+            }
+        }
+        object _tag = default!;
 
 		private static string getNameForType(object tag)
 		{
